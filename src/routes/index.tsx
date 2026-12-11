@@ -38,14 +38,14 @@ function Reveal({ children, className = "", variant = "", delay = 0 }: { childre
 
 function Dots() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <span className="absolute left-[6%] top-[18%] h-14 w-14 animate-float rounded-full bg-primary/80" />
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden opacity-70 md:block">
+      <span className="absolute left-[2%] top-[6%] h-10 w-10 animate-float rounded-full bg-primary/80" />
       <span className="absolute left-[44%] top-[10%] h-3 w-3 animate-float-slow rounded-full bg-secondary/60" />
       <span className="absolute right-[8%] top-[14%] h-5 w-5 animate-float rounded-full bg-dot-purple/70" />
-      <span className="absolute left-[12%] bottom-[14%] h-6 w-6 animate-float-slow rounded-full bg-secondary/40" />
+      <span className="absolute left-[3%] bottom-[8%] h-6 w-6 animate-float-slow rounded-full bg-secondary/40" />
       <span className="absolute right-[30%] bottom-[10%] h-4 w-4 animate-spin-slow rotate-45 border-2 border-dot-purple" />
-      <span className="absolute left-[30%] bottom-[30%] h-3 w-3 animate-spin-slow rotate-45 bg-primary" />
-      <span className="absolute right-[4%] bottom-[35%] h-10 w-10 animate-float rounded-full bg-secondary/80" />
+      <span className="absolute left-[48%] bottom-[6%] h-3 w-3 animate-spin-slow rotate-45 bg-primary" />
+      <span className="absolute right-[2%] bottom-[45%] h-8 w-8 animate-float rounded-full bg-secondary/80" />
     </div>
   );
 }
@@ -166,8 +166,8 @@ function Index() {
           <div>
             <Reveal><Eyebrow>Performance Exponencial</Eyebrow></Reveal>
             <Reveal delay={100}>
-              <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:text-[3.4rem]">
-                Seu e-commerce já vende. O que <span className="relative whitespace-nowrap text-primary-deep">impede ele<svg aria-hidden viewBox="0 0 200 12" className="absolute -bottom-2 left-0 w-full"><path d="M2 9C50 2 150 2 198 8" className="fill-none stroke-primary" strokeWidth="4" strokeLinecap="round" /></svg></span> de vender mais?
+              <h1 className="text-[2rem] font-bold leading-tight sm:text-4xl md:text-5xl lg:text-[3.2rem]">
+                Seu e-commerce já vende.<br />O que <span className="relative whitespace-nowrap text-primary-deep">impede ele<svg aria-hidden viewBox="0 0 200 12" className="absolute -bottom-2 left-0 w-full"><path d="M2 9C50 2 150 2 198 8" className="fill-none stroke-primary" strokeWidth="4" strokeLinecap="round" /></svg></span> de vender mais?
               </h1>
             </Reveal>
             <Reveal delay={200}>
@@ -206,12 +206,12 @@ function Index() {
         <Wave className="fill-secondary" flip />
         <div className="relative mx-auto max-w-7xl px-6 py-20">
           <Dots />
-          <Reveal className="mx-auto max-w-3xl text-center">
+          <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
             <Eyebrow>Problemas que a Bring resolve</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">Antes de investir mais, descubra onde você está perdendo vendas.</h2>
             <p className="mt-5 text-muted-foreground">A loja recebe visitas e os pedidos entram. Mas, quando mídia, tecnologia e operação não trabalham juntas, pequenos problemas travam o crescimento.</p>
           </Reveal>
-          <div className="relative mt-14 grid gap-6 md:grid-cols-2">
+          <div className="relative z-10 mt-14 grid gap-6 md:grid-cols-2">
             {pains.map((p, i) => (
               <Reveal key={p.title} delay={i * 120} variant={i % 2 ? "reveal-right" : "reveal-left"}>
                 <article className="group h-full rounded-3xl bg-card p-8 shadow-card transition duration-300 hover:-translate-y-2">
@@ -224,7 +224,7 @@ function Index() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="relative mx-auto mt-14 max-w-4xl rounded-3xl bg-gradient-primary p-10 text-center text-primary-foreground shadow-cta">
+          <Reveal className="relative z-10 mx-auto mt-14 max-w-4xl rounded-3xl bg-gradient-primary p-10 text-center text-primary-foreground shadow-cta">
             <p className="text-2xl font-bold leading-snug">O problema nem sempre é falta de clientes.</p>
             <p className="mt-4 font-medium">A Bring identifica os gargalos e conecta as áreas que precisam funcionar juntas.</p>
           </Reveal>
@@ -236,7 +236,7 @@ function Index() {
       <section id="formulario" className="relative scroll-mt-10 py-20">
         <Blob className="-left-40 top-10 w-[600px]" />
         <Dots />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
           <Reveal variant="reveal-left">
             <Eyebrow>Consultoria gratuita</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">Descubra o que melhorar antes de investir mais.</h2>
@@ -284,7 +284,7 @@ function Index() {
       {/* Testimonials */}
       <section className="relative bg-muted py-20">
         <Dots />
-        <div className="relative mx-auto max-w-6xl px-6">
+        <div className="relative z-10 mx-auto max-w-6xl px-6">
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>Prova social</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">Suporte de verdade faz diferença.</h2>
@@ -332,9 +332,9 @@ function HeroVisual() {
     <div className="relative mx-auto aspect-square w-full max-w-lg">
       <div className="absolute inset-8 rounded-full bg-gradient-primary opacity-90" />
       <div className="absolute inset-0 animate-spin-slow rounded-full border-2 border-dashed border-primary/50" />
-      <div className="absolute left-1/2 top-1/2 w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-card p-6 shadow-card">
+      <div className="absolute left-1/2 top-1/2 w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-card p-6 shadow-card">
         <div className="mb-4 flex items-center justify-between">
-          <span className="text-sm font-semibold">Diagnóstico da operação</span>
+          <span className="text-xs font-semibold sm:text-sm">Diagnóstico da operação</span>
           <span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-primary" /><i className="h-2.5 w-2.5 rounded-full bg-secondary/40" /><i className="h-2.5 w-2.5 rounded-full bg-dot-purple" /></span>
         </div>
         <div className="flex h-32 items-end gap-2">
@@ -346,10 +346,10 @@ function HeroVisual() {
           <span className="rounded-lg bg-muted py-2">Mídia</span><span className="rounded-lg bg-muted py-2">Tecnologia</span><span className="rounded-lg bg-muted py-2">Operação</span>
         </div>
       </div>
-      <div className="absolute -left-2 top-10 flex animate-float items-center gap-2 rounded-2xl bg-card px-4 py-3 shadow-card">
+      <div className="absolute left-2 top-2 z-10 flex animate-float sm:-left-2 sm:top-10 items-center gap-2 rounded-2xl bg-card px-4 py-3 shadow-card">
         <ShoppingCart className="h-6 w-6 text-primary-deep" /><span className="text-sm font-semibold">Checkout</span>
       </div>
-      <div className="absolute -right-2 bottom-12 flex animate-float-slow items-center gap-2 rounded-2xl bg-secondary px-4 py-3 text-secondary-foreground shadow-card">
+      <div className="absolute right-2 bottom-4 z-10 flex animate-float-slow sm:-right-2 sm:bottom-12 items-center gap-2 rounded-2xl bg-secondary px-4 py-3 text-secondary-foreground shadow-card">
         <BarChart3 className="h-6 w-6 text-primary" /><span className="text-sm font-semibold">Conversão</span>
       </div>
       <div className="absolute bottom-0 left-10 inline-flex h-14 w-14 animate-wiggle items-center justify-center rounded-full bg-card shadow-card">
