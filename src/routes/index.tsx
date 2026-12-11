@@ -1,10 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRight, BarChart3, Boxes, CalendarCheck, CheckCircle2, Compass, Cpu, MessageCircle,
   MousePointerClick, Quote, ShoppingCart, Store, TrendingDown, Users, Workflow, Zap,
 } from "lucide-react";
 import logo from "@/assets/bring-logo.png.asset.json";
+import altaLogo from "@/assets/alta-montanha.png.asset.json";
+import utennisLogo from "@/assets/utennis.png.asset.json";
+import bicimotoLogo from "@/assets/bicimoto.png.asset.json";
+import bruggerLogo from "@/assets/brugger.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,20 +24,19 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }),
-      { threshold: 0.15 },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
+function useReveal() {}
 
 function Reveal({ children, className = "", variant = "", delay = 0 }: { children: ReactNode; className?: string; variant?: string; delay?: number }) {
-  return <div className={`reveal ${variant} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setVisible(true); io.disconnect(); } }, { rootMargin: "0px 0px -5% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal ${variant} ${visible ? "is-visible" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
 }
 
 function Dots() {
@@ -79,7 +82,12 @@ function Eyebrow({ children }: { children: ReactNode }) {
   return <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">{children}</span>;
 }
 
-const brands = ["Alta Montanha", "Utennis", "Bicimoto", "Brugger Materiais Artísticos"];
+const brands = [
+  { name: "Alta Montanha", src: altaLogo.url },
+  { name: "Utennis", src: utennisLogo.url },
+  { name: "Bicimoto", src: bicimotoLogo.url },
+  { name: "Brugger Materiais Artísticos", src: bruggerLogo.url },
+];
 
 const pains = [
   { icon: MousePointerClick, title: "Muito tráfego, pouca compra.", text: "Visitantes abandonam o carrinho e você não sabe onde está perdendo vendas." },
@@ -193,8 +201,8 @@ function Index() {
           </Reveal>
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
             {brands.map((b, i) => (
-              <Reveal key={b} variant="reveal-zoom" delay={i * 100}>
-                <div className="rounded-2xl border border-secondary-foreground/15 px-4 py-5 text-base font-bold tracking-tight transition hover:border-primary hover:text-primary">{b}</div>
+              <Reveal key={b.name} variant="reveal-zoom" delay={i * 100}>
+                <div className="flex h-24 items-center justify-center rounded-2xl bg-card px-6 py-4 transition hover:-translate-y-1 hover:shadow-cta"><img src={b.src} alt={b.name} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" /></div>
               </Reveal>
             ))}
           </div>
@@ -204,7 +212,7 @@ function Index() {
       {/* 02 Problems */}
       <section className="relative bg-muted">
         <Wave className="fill-secondary" flip />
-        <div className="relative mx-auto max-w-7xl px-6 py-20">
+        <div className="relative mx-auto max-w-7xl px-6 pt-16 pb-12">
           <Dots />
           <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
             <Eyebrow>Problemas que a Bring resolve</Eyebrow>
@@ -233,7 +241,7 @@ function Index() {
       </section>
 
       {/* 03 Form */}
-      <section id="formulario" className="relative scroll-mt-10 py-20">
+      <section id="formulario" className="relative scroll-mt-10 pt-8 pb-16">
         <Blob className="-left-40 top-10 w-[600px]" />
         <Dots />
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
@@ -257,7 +265,7 @@ function Index() {
       {/* 04 Solutions */}
       <section className="relative bg-secondary text-secondary-foreground">
         <Wave className="fill-background" flip />
-        <div className="relative mx-auto max-w-7xl px-6 py-20">
+        <div className="relative mx-auto max-w-7xl px-6 py-16">
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>Como a Bring ajuda seu e-commerce a crescer</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">Nada de soluções isoladas. <span className="text-primary">Tudo trabalhando junto.</span></h2>
@@ -265,7 +273,7 @@ function Index() {
           </Reveal>
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {solutions.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 120} variant="reveal-zoom">
+              <Reveal key={s.title} delay={(i % 3) * 120} variant="reveal-zoom" className="h-full">
                 <article className="group h-full rounded-3xl border border-secondary-foreground/10 bg-secondary-foreground/5 p-8 transition duration-300 hover:-translate-y-2 hover:border-primary">
                   <div className="relative mb-6 inline-flex h-16 w-16 items-center justify-center">
                     <span className="absolute inset-0 animate-spin-slow rounded-2xl border-2 border-dashed border-primary/60" />

@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Scroll entrance animations use the `.reveal` class + IntersectionObserver in src/routes/index.tsx (no animation library) to keep the bundle light.
+- Scroll entrance animations: each `<Reveal>` in src/routes/index.tsx owns an IntersectionObserver and toggles `is-visible` via React state (no animation library; classList edits get wiped by re-renders).
