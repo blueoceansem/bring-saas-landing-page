@@ -82,19 +82,19 @@ function Eyebrow({ children }: { children: ReactNode }) {
 const brands = ["Alta Montanha", "Utennis", "Bicimoto", "Brugger Materiais Artísticos"];
 
 const pains = [
-  { icon: MousePointerClick, title: "Você paga para atrair clientes, mas poucos finalizam a compra.", text: "O tráfego chega até sua loja, mas parte dos visitantes abandona o carrinho ou desiste no checkout. E você continua investindo sem saber exatamente onde está perdendo vendas." },
-  { icon: TrendingDown, title: "Seu faturamento aumenta, mas o lucro não acompanha.", text: "Os custos de aquisição, as taxas e as despesas da operação podem consumir uma parte importante do que você vende. Crescer sem olhar para esses números pode sair caro." },
-  { icon: Boxes, title: "Sua loja vende em vários canais, mas a gestão virou um problema.", text: "Estoque desencontrado, pedidos espalhados e tarefas manuais tomam o tempo da equipe e dificultam o controle da operação." },
-  { icon: Users, title: "Você tem ferramentas e fornecedores, mas falta alguém olhando o negócio inteiro.", text: "Uma empresa cuida dos anúncios, outra da plataforma e sua equipe resolve os problemas do dia a dia. No fim, sobra para você descobrir por que os resultados não evoluem." },
+  { icon: MousePointerClick, title: "Muito tráfego, pouca compra.", text: "Visitantes abandonam o carrinho e você não sabe onde está perdendo vendas." },
+  { icon: TrendingDown, title: "Fatura mais, mas o lucro não acompanha.", text: "Custo de aquisição, taxas e despesas da operação consomem a margem." },
+  { icon: Boxes, title: "Vários canais, gestão confusa.", text: "Estoque desencontrado, pedidos espalhados e trabalho manual tiram o controle da equipe." },
+  { icon: Users, title: "Muitos fornecedores, ninguém olhando o todo.", text: "Uma empresa cuida dos anúncios, outra da plataforma, e os resultados não evoluem." },
 ];
 
 const solutions = [
-  { icon: Compass, title: "Diagnóstico e planejamento estratégico", text: "Identifique os gargalos do seu e-commerce e entenda quais áreas precisam de atenção antes de aumentar o investimento." },
-  { icon: Zap, title: "Tráfego pago e performance", text: "Planejamento e gestão de campanhas para atrair clientes, acompanhar resultados e melhorar a eficiência dos investimentos em mídia." },
-  { icon: ShoppingCart, title: "Loja virtual e conversão", text: "Tecnologia, experiência de compra e recursos de checkout para tornar a jornada do cliente mais simples e reduzir obstáculos à finalização do pedido." },
-  { icon: Store, title: "Marketplaces e gestão integrada", text: "Com o iTools, você pode centralizar produtos, estoques e pedidos de diferentes canais, reduzindo retrabalho e melhorando o controle das vendas." },
-  { icon: BarChart3, title: "Dados para decisões mais inteligentes", text: "Acompanhe métricas de campanhas, aquisição e conversão para entender o desempenho do seu e-commerce e direcionar melhor seus próximos investimentos." },
-  { icon: Cpu, title: "Tecnologia e eficiência operacional", text: "Soluções para integrar catálogo, faturamento, estoque, pedidos e logística, com Emissor de NF-e, Mini ERP e Hub de Fretes, conforme as necessidades da sua operação." },
+  { icon: Compass, title: "Diagnóstico e estratégia", text: "Gargalos mapeados antes de aumentar o investimento." },
+  { icon: Zap, title: "Tráfego pago e performance", text: "Campanhas geridas para atrair clientes com mais eficiência." },
+  { icon: ShoppingCart, title: "Loja virtual e conversão", text: "Jornada e checkout mais simples para fechar mais pedidos." },
+  { icon: Store, title: "Marketplaces integrados", text: "Produtos, estoque e pedidos de todos os canais centralizados no iTools." },
+  { icon: BarChart3, title: "Dados para decidir", text: "Métricas de mídia, aquisição e conversão para guiar o próximo investimento." },
+  { icon: Cpu, title: "Eficiência operacional", text: "Emissor de NF-e, Mini ERP e Hub de Fretes integrados à sua operação." },
 ];
 
 const testimonials = [
@@ -102,9 +102,9 @@ const testimonials = [
   { quote: "A Bring nos atende plenamente, solucionando todas as dificuldades. Suporte e equipe nota 10", name: "Hilton Benke", company: "Alta Montanha" },
 ];
 
-const segments = ["Moda e acessórios", "Autopeças e ferramentas", "Outros segmentos"];
+const segments = ["Moda e acessórios", "Autopeças e ferramentas", "Outros"];
 const revenues = ["Até R$ 50 mil", "De R$ 50 mil a R$ 100 mil", "De R$ 100 mil a R$ 300 mil", "De R$ 300 mil a R$ 1 milhão", "Acima de R$ 1 milhão"];
-const challenges = ["Atrair mais clientes", "Aumentar a conversão em vendas", "Melhorar a lucratividade", "Integrar estoque, pedidos e marketplaces", "Organizar a operação para crescer", "Identificar o que está travando meu crescimento"];
+const challenges = ["Atrair clientes", "Converter mais", "Melhorar a lucratividade", "Integrar estoque, pedidos e marketplaces", "Organizar a operação para crescer", "Descobrir o que trava meu crescimento"];
 
 const field = "w-full rounded-xl border border-input bg-background px-4 py-3.5 text-sm text-foreground outline-hidden transition focus:border-primary focus:ring-4 focus:ring-primary/20";
 
@@ -125,21 +125,21 @@ function LeadForm() {
       <label className="sm:col-span-2"><span className="sr-only">Nome completo</span><input required name="nome" placeholder="Nome completo" className={field} /></label>
       <label><span className="sr-only">WhatsApp</span><input required name="whatsapp" type="tel" placeholder="WhatsApp" className={field} /></label>
       <label><span className="sr-only">E-mail corporativo</span><input required name="email" type="email" placeholder="E-mail corporativo" className={field} /></label>
-      <label className="sm:col-span-2"><span className="sr-only">Nome da empresa / loja virtual</span><input required name="empresa" placeholder="Nome da empresa / loja virtual" className={field} /></label>
-      <label className="sm:col-span-2 text-sm font-medium">Qual é o segmento do seu e-commerce?
+      <label className="sm:col-span-2"><span className="sr-only">Empresa / loja virtual</span><input required name="empresa" placeholder="Empresa / loja virtual" className={field} /></label>
+      <label className="sm:col-span-2 text-sm font-medium">Segmento
         <select required name="segmento" defaultValue="" className={`${field} mt-2`}><option value="" disabled>Selecione</option>{segments.map((s) => <option key={s}>{s}</option>)}</select>
       </label>
-      <label className="sm:col-span-2 text-sm font-medium">Qual é o faturamento mensal médio do seu e-commerce?
+      <label className="sm:col-span-2 text-sm font-medium">Faturamento mensal médio
         <select required name="faturamento" defaultValue="" className={`${field} mt-2`}><option value="" disabled>Selecione</option>{revenues.map((s) => <option key={s}>{s}</option>)}</select>
       </label>
-      <label className="sm:col-span-2 text-sm font-medium">Qual é seu maior desafio hoje?
+      <label className="sm:col-span-2 text-sm font-medium">Maior desafio hoje
         <select required name="desafio" defaultValue="" className={`${field} mt-2`}><option value="" disabled>Selecione</option>{challenges.map((s) => <option key={s}>{s}</option>)}</select>
       </label>
       <div className="sm:col-span-2 mt-2 text-center">
         <button type="submit" className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-primary px-8 py-4 font-semibold text-primary-foreground shadow-cta transition hover:-translate-y-1 animate-pulse-ring">
           Quero minha consultoria gratuita! <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
         </button>
-        <p className="mt-3 text-xs text-muted-foreground">Sem compromisso. Uma conversa focada nos desafios do seu negócio.</p>
+        <p className="mt-3 text-xs text-muted-foreground">Sem compromisso.</p>
       </div>
     </form>
   );
@@ -167,16 +167,15 @@ function Index() {
             <Reveal><Eyebrow>Performance Exponencial</Eyebrow></Reveal>
             <Reveal delay={100}>
               <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:text-[3.4rem]">
-                Seu e-commerce já vende. Mas você sabe o que está <span className="relative whitespace-nowrap text-primary-deep">impedindo ele<svg aria-hidden viewBox="0 0 200 12" className="absolute -bottom-2 left-0 w-full"><path d="M2 9C50 2 150 2 198 8" className="fill-none stroke-primary" strokeWidth="4" strokeLinecap="round" /></svg></span> de vender mais?
+                Seu e-commerce já vende. O que <span className="relative whitespace-nowrap text-primary-deep">impede ele<svg aria-hidden viewBox="0 0 200 12" className="absolute -bottom-2 left-0 w-full"><path d="M2 9C50 2 150 2 198 8" className="fill-none stroke-primary" strokeWidth="4" strokeLinecap="round" /></svg></span> de vender mais?
               </h1>
             </Reveal>
             <Reveal delay={200}>
-              <p className="mt-6 text-lg font-semibold">Investir mais em anúncios nem sempre significa vender mais.</p>
-              <p className="mt-3 max-w-xl text-muted-foreground">A Bring identifica os gargalos que podem estar limitando seus resultados e conecta estratégia, mídia, tecnologia e operação para ajudar seu e-commerce a crescer com mais eficiência.</p>
+              <p className="mt-6 max-w-xl text-lg text-muted-foreground"><strong className="text-foreground">Mais anúncio nem sempre é mais venda.</strong> A Bring encontra os gargalos e conecta estratégia, mídia, tecnologia e operação para seu e-commerce crescer com eficiência.</p>
             </Reveal>
             <Reveal delay={300} className="mt-9 flex flex-col items-start gap-3">
               <Cta>Agende sua consultoria gratuita!</Cta>
-              <p className="text-sm text-muted-foreground">Converse com um especialista e descubra oportunidades de melhoria para sua operação.</p>
+              <p className="text-sm text-muted-foreground">Fale com um especialista e veja onde sua operação pode melhorar.</p>
             </Reveal>
           </div>
           <Reveal variant="reveal-right" delay={200} className="relative">
@@ -189,7 +188,7 @@ function Index() {
       <section className="relative bg-secondary text-secondary-foreground">
         <div className="mx-auto max-w-7xl px-6 py-12 text-center">
           <Reveal>
-            <p className="text-lg font-semibold">Desde <span className="text-primary">2007</span> ajudando empresas a evoluir no comércio digital.</p>
+            <p className="text-lg font-semibold">Desde <span className="text-primary">2007</span> no comércio digital.</p>
             <p className="mt-2 text-sm uppercase tracking-[0.2em] text-secondary-foreground/70">Marcas que confiam na Bring:</p>
           </Reveal>
           <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -209,9 +208,8 @@ function Index() {
           <Dots />
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>Problemas que a Bring resolve</Eyebrow>
-            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Você pode estar investindo mais para vender, quando deveria descobrir por que está perdendo vendas.</h2>
-            <p className="mt-5 text-muted-foreground">Sua loja recebe visitas, os pedidos entram e a operação continua funcionando. Mas isso não significa que tudo esteja dando o resultado que poderia.</p>
-            <p className="mt-3 text-muted-foreground">Quando mídia, tecnologia e operação não trabalham juntas, pequenos problemas podem se transformar em grandes obstáculos para o crescimento.</p>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Antes de investir mais, descubra onde você está perdendo vendas.</h2>
+            <p className="mt-5 text-muted-foreground">A loja recebe visitas e os pedidos entram. Mas, quando mídia, tecnologia e operação não trabalham juntas, pequenos problemas travam o crescimento.</p>
           </Reveal>
           <div className="relative mt-14 grid gap-6 md:grid-cols-2">
             {pains.map((p, i) => (
@@ -227,8 +225,8 @@ function Index() {
             ))}
           </div>
           <Reveal className="relative mx-auto mt-14 max-w-4xl rounded-3xl bg-gradient-primary p-10 text-center text-primary-foreground shadow-cta">
-            <p className="text-2xl font-bold leading-snug">O problema nem sempre é falta de clientes. Pode ser o que acontece antes, durante e depois de cada venda.</p>
-            <p className="mt-4 font-medium">A Bring ajuda você a identificar esses gargalos e conectar as áreas que precisam funcionar juntas para o seu e-commerce crescer.</p>
+            <p className="text-2xl font-bold leading-snug">O problema nem sempre é falta de clientes.</p>
+            <p className="mt-4 font-medium">A Bring identifica os gargalos e conecta as áreas que precisam funcionar juntas.</p>
           </Reveal>
         </div>
         <Wave />
@@ -241,9 +239,8 @@ function Index() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
           <Reveal variant="reveal-left">
             <Eyebrow>Consultoria gratuita</Eyebrow>
-            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Descubra o que seu e-commerce precisa melhorar antes de investir mais.</h2>
-            <p className="mt-5 text-muted-foreground">Seu negócio já tem produtos, clientes e vendas. Agora é hora de entender quais problemas estão limitando os resultados.</p>
-            <p className="mt-3 text-muted-foreground">Preencha seus dados e converse gratuitamente com um especialista da Bring para avaliar os desafios da sua operação e identificar possíveis caminhos de crescimento.</p>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Descubra o que melhorar antes de investir mais.</h2>
+            <p className="mt-5 text-muted-foreground">Converse gratuitamente com um especialista da Bring e identifique o que está limitando seus resultados.</p>
             <div className="mt-8 flex items-center gap-4">
               <span className="inline-flex h-14 w-14 animate-float items-center justify-center rounded-full bg-primary text-primary-foreground"><CalendarCheck className="h-7 w-7" /></span>
               <span className="inline-flex h-14 w-14 animate-float-slow items-center justify-center rounded-full bg-secondary text-secondary-foreground"><MessageCircle className="h-7 w-7" /></span>
@@ -263,8 +260,8 @@ function Index() {
         <div className="relative mx-auto max-w-7xl px-6 py-20">
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>Como a Bring ajuda seu e-commerce a crescer</Eyebrow>
-            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Seu e-commerce não precisa de soluções isoladas. Precisa que <span className="text-primary">tudo trabalhe junto.</span></h2>
-            <p className="mt-5 text-secondary-foreground/75">Com o Performance Exponencial, a Bring combina estratégia, marketing, tecnologia e recursos operacionais para ajudar você a melhorar o que realmente influencia suas vendas.</p>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Nada de soluções isoladas. <span className="text-primary">Tudo trabalhando junto.</span></h2>
+            <p className="mt-5 text-secondary-foreground/75">No Performance Exponencial, a Bring une estratégia, marketing, tecnologia e operação no que realmente move suas vendas.</p>
           </Reveal>
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {solutions.map((s, i) => (
@@ -290,7 +287,7 @@ function Index() {
         <div className="relative mx-auto max-w-6xl px-6">
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>Prova social</Eyebrow>
-            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Quem trabalha com a Bring sabe a diferença que faz ter suporte de verdade.</h2>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Suporte de verdade faz diferença.</h2>
           </Reveal>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {testimonials.map((t, i) => (
@@ -314,10 +311,8 @@ function Index() {
         <span aria-hidden className="absolute -left-20 -top-20 h-72 w-72 animate-float-slow rounded-full bg-background/20" />
         <span aria-hidden className="absolute -bottom-24 -right-10 h-96 w-96 animate-float rounded-full bg-background/15" />
         <Reveal className="relative mx-auto max-w-4xl px-6 text-center">
-          <h2 className="text-3xl font-bold leading-tight md:text-5xl">Antes de investir mais para vender, descubra o que está impedindo seu e-commerce de crescer.</h2>
-          <p className="mt-6 text-lg font-medium">Seu negócio já provou que consegue vender. Agora, o próximo passo é identificar o que precisa melhorar para crescer com mais eficiência.</p>
-          <p className="mt-3">Com a Bring, você conta com um parceiro que entende de e-commerce e conecta estratégia, mídia, tecnologia e operação para ajudar sua empresa a avançar.</p>
-          <p className="mt-3 font-semibold">Não precisa tentar descobrir tudo sozinho. Comece conversando com quem entende do assunto.</p>
+          <h2 className="text-3xl font-bold leading-tight md:text-5xl">Antes de investir mais, descubra o que trava seu crescimento.</h2>
+          <p className="mt-6 text-lg font-medium">Seu negócio já provou que vende. Agora, descubra o que melhorar para crescer com eficiência — com quem entende de e-commerce.</p>
           <div className="mt-10 flex flex-col items-center gap-3">
             <a href="#formulario" className="group inline-flex items-center gap-3 rounded-full bg-secondary px-9 py-4 font-semibold text-secondary-foreground transition hover:-translate-y-1">
               Agende sua consultoria gratuita! <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
