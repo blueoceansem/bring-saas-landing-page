@@ -82,11 +82,21 @@ function Eyebrow({ children }: { children: ReactNode }) {
   return <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">{children}</span>;
 }
 
+// scale: ajuste fino para igualar o peso visual dos logos (1 = padrão)
+// invert: para PNG com fundo preto — inverte (fundo vira branco e some no painel) e gira a matiz para manter as cores
 const brands = [
-  { name: "Alta Montanha", src: altaLogo.url },
-  { name: "Utennis", src: utennisLogo.url },
-  { name: "Bicimoto", src: bicimotoLogo.url },
-  { name: "Brugger Materiais Artísticos", src: bruggerLogo.url },
+  { name: "Alta Montanha", src: altaLogo.url, scale: 1, invert: true },
+  { name: "Utennis", src: utennisLogo.url, scale: 1, invert: false },
+  { name: "Bicimoto", src: bicimotoLogo.url, scale: 1, invert: false },
+  { name: "Brugger Materiais Artísticos", src: bruggerLogo.url, scale: 1, invert: false },
+];
+
+// divisórias: grade 2x2 no mobile, linha única de 4 no desktop
+const brandCellBorders = [
+  "border-r border-b md:border-b-0",
+  "border-b md:border-b-0 md:border-r",
+  "border-r",
+  "",
 ];
 
 const pains = [
@@ -199,13 +209,26 @@ function Index() {
             <p className="text-lg font-semibold">Desde <span className="text-primary">2007</span> no comércio digital.</p>
             <p className="mt-2 text-sm uppercase tracking-[0.2em] text-secondary-foreground/70">Marcas que confiam na Bring:</p>
           </Reveal>
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {brands.map((b, i) => (
-              <Reveal key={b.name} variant="reveal-zoom" delay={i * 100}>
-                <div className="flex h-24 items-center justify-center rounded-2xl bg-card px-6 py-4 transition hover:-translate-y-1 hover:shadow-cta"><img src={b.src} alt={b.name} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" /></div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal variant="reveal-zoom" delay={100} className="mt-8">
+            <ul className="grid grid-cols-2 overflow-hidden rounded-3xl bg-card shadow-card md:grid-cols-4">
+              {brands.map((b, i) => (
+                <li
+                  key={b.name}
+                  className={`group flex h-28 items-center justify-center border-border px-8 ${brandCellBorders[i]}`}
+                >
+                  <div className="flex h-12 w-full max-w-[160px] items-center justify-center">
+                    <img
+                      src={b.src}
+                      alt={b.name}
+                      loading="lazy"
+                      style={{ transform: `scale(${b.scale})` }}
+                      className={`max-h-full max-w-full object-contain ${b.invert ? "invert hue-rotate-180" : ""} opacity-60 mix-blend-multiply grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0`}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
